@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #070B14;
+  --color-card: #0D1117;
+  --color-elevated: #111827;
+  --color-border: #1F2937;
+  --color-primary: #F59E0B;
+  --color-primary-light: #FCD34D;
+  --color-text: #F9FAFB;
+  --color-muted: #9CA3AF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-card);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4B5563;
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Movie card with hover lift effect */
+  .movie-card {
+    @apply bg-dark-card rounded-xl overflow-hidden transition-all duration-300 cursor-pointer;
+    @apply border border-dark-border;
+    @apply opacity-0 animate-fade-in;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+  .movie-card:hover {
+    @apply border-primary/40;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(245, 158, 11, 0.15);
+  }
+
+  /* Primary gradient button */
+  .btn-primary {
+    @apply bg-primary text-dark font-semibold px-6 py-3 rounded-xl;
+    @apply transition-all duration-200 active:scale-95;
+    @apply hover:bg-primary-light hover:shadow-lg;
+  }
+
+  /* Ghost outline button */
+  .btn-ghost {
+    @apply border border-dark-border text-gray-300 font-medium px-5 py-2.5 rounded-xl;
+    @apply transition-all duration-200 hover:border-primary/50 hover:text-primary active:scale-95;
+  }
+
+  /* Glassmorphism panel */
+  .glass {
+    background: rgba(13, 17, 23, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Skeleton loading block */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #1F2937 25%,
+      #2D3748 50%,
+      #1F2937 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 0.5rem;
+  }
+
+  /* Genre badge */
+  .genre-badge {
+    @apply text-xs px-2.5 py-0.5 rounded-full font-medium;
+    @apply bg-primary/10 text-primary border border-primary/20;
+  }
+
+  /* Star rating display */
+  .star-rating {
+    @apply flex items-center gap-1 text-primary font-semibold text-sm;
+  }
+
+  /* Section heading with gradient line */
+  .section-title {
+    @apply text-2xl font-bold text-white flex items-center gap-3;
+  }
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1.4em;
+    background: linear-gradient(135deg, #F59E0B, #EF4444);
+    border-radius: 2px;
+  }
+
+  /* Horizontal scroll container */
+  .scroll-container {
+    @apply flex gap-4 overflow-x-auto pb-2;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  /* Search input */
+  .search-input {
+    @apply w-full bg-dark-elevated border border-dark-border rounded-xl;
+    @apply px-5 py-4 text-white placeholder-gray-500 text-base;
+    @apply outline-none transition-all duration-300;
+    @apply focus:border-primary/60 focus:ring-2 focus:ring-primary/10;
+  }
+}
+
+/* ─── Keyframe Animations ────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Background Stars Effect ────────────────────────────────────────────── */
+.stars-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,0.10) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 35%, rgba(255,255,255,0.12) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.08) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.15) 0%, transparent 100%),
+    radial-gradient(2px 2px at 20% 50%, rgba(245,158,11,0.06) 0%, transparent 100%),
+    radial-gradient(2px 2px at 60% 90%, rgba(245,158,11,0.04) 0%, transparent 100%);
+}
+
+/* ─── Gradient Text ──────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #F59E0B 0%, #F97316 50%, #EF4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Hero Radial Glow ───────────────────────────────────────────────────── */
+.hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ─── Line clamp utilities ───────────────────────────────────────────────── */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

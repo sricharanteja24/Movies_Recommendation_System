@@ -1,0 +1,10 @@
+# This directory stores the MovieLens Latest Small dataset.
+# The dataset is automatically downloaded by running:
+#
+#   python backend/seed_db.py
+#
+# Files created here:
+#   ml-latest-small/movies.csv
+#   ml-latest-small/ratings.csv
+#   ml-latest-small/links.csv
+#   ml-latest-small/tags.csv
